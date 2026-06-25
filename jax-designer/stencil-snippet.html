@@ -1,0 +1,55 @@
+{{!--
+  JAX Designer — Stencil Theme Snippet
+  Add this to: templates/pages/product.html
+  Place it just above {{> components/products/add-to-cart}}
+--}}
+
+{{#if product.custom_fields}}
+  {{#each product.custom_fields}}
+    {{#if (equals this.name "designer_enabled")}}
+      <div id="jax-designer-trigger" style="margin-bottom: 12px;">
+        <button
+          id="jax-design-btn"
+          style="
+            width: 100%;
+            padding: 14px 20px;
+            background: #1a1a2e;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            letter-spacing: 0.3px;
+          "
+        >
+          🎨 Design Your Hi-Vis
+        </button>
+        <p style="font-size: 11px; color: #888; text-align: center; margin-top: 6px;">
+          Add your logo & text before ordering
+        </p>
+      </div>
+
+      <script>
+        window.JAX_DESIGNER_API = 'https://YOUR-APP.railway.app';
+        window.JAX_STORE_HASH   = '{{settings.store_hash}}';
+        window.JAX_PRODUCT_ID   = {{product.id}};
+
+        document.getElementById('jax-design-btn').addEventListener('click', function () {
+          if (window.JaxDesigner) {
+            window.JaxDesigner.init(window.JAX_PRODUCT_ID);
+          } else {
+            var s = document.createElement('script');
+            s.src = window.JAX_DESIGNER_API + '/widget/jax-designer.iife.js';
+            s.onload = function () { window.JaxDesigner.init(window.JAX_PRODUCT_ID); };
+            document.head.appendChild(s);
+          }
+        });
+      </script>
+    {{/if}}
+  {{/each}}
+{{/if}}
